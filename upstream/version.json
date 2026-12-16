@@ -1,13 +1,15 @@
 {
-  "version": "1.6.14",
-  "updated_at": "2026-11-24",
+  "version": "1.6.16",
+  "updated_at": "2026-12-16",
   "repo": "https://github.com/czg86389-hub/muse2api",
   "highlights": [
-    "1.6.14：muse.ai 过载时视频更快出结果。muse.ai 过载时，一次失败的视频要等 6~7 分钟才会说“503”，再换号重试又是一轮。现在只要最近 20 分钟内出现过过载回复，新的视频任务会同时在 2 个空闲账号上生成，先出片者为准，另一路立即取消（不记为账号异常、不再重试）。",
-    "muse.ai 正常时行为不变（单账号）；图片任务、指定账号的任务不并行。代价：过载期间每个视频消耗 2 个账号的额度。可用 MUSE2API_VIDEO_HEDGE=0 关闭，MUSE2API_VIDEO_HEDGE_WINDOW 调整时长。服务重启后会从最近的任务记录恢复并行状态。无需升级浏览器插件。"
+    "1.6.16：滚动 24h 视频额度追踪、自动冷却与任务内无缝换号（#89）+ 管理台鉴权与镜像版本提示优化（#87/#88）。精准识别 muse.ai 滚动 24 小时视频额度耗尽回复（约 5~10 秒快速失败），按最早出片时间动态计算账号级视频冷却窗口并在同一任务内无缝切换可用账号继续出片（对话与生图不受影响），视频调度优先分配 24h 出片最少的空闲账号，管理台支持查看冷却倒计时、24h 视频条数及手动解除冷却。",
+    "管理台体验修复（#87/#88）：修复只读更新检查误触发「已登录」状态及粘贴新 API Key 前未先校验有效性的问题，支持回车保存且兼容任意格式自定义密钥；镜像托管部署（MUSE2API_MANAGED_DEPLOYMENT=1）在同版本不同提交时不再反复弹出升级横幅。",
+    "只需更新服务，浏览器扩展保持 1.0.3、油猴脚本保持 1.1.2 无需升级。"
   ],
   "highlights_en": [
-    "1.6.14: faster videos while muse.ai is overloaded. A failed video turn takes 6-7 minutes before muse.ai reports the 503, and the retry is another full round. For 20 minutes after any overload reply, new video tasks now run on two idle accounts at once; the first finished video wins and the other attempt is cancelled at once (not booked as an account fault, not retried).",
-    "Nothing changes while muse.ai is healthy (one account); image tasks and tasks pinned to an account never run in parallel. Cost: during an overload each video uses two accounts' allowance. MUSE2API_VIDEO_HEDGE=0 turns it off, MUSE2API_VIDEO_HEDGE_WINDOW sets the duration. After a restart the state is restored from recent task records. No extension upgrade is needed."
+    "1.6.16: rolling 24h video quota tracking, smart auto-cooldown & intra-task account failover (#89) + admin auth & managed deployment notice fixes (#87/#88). Fast-fails on Muse rolling 24h video quota replies (~5-10s), places only the exhausted account's video channel on smart cooldown while seamlessly failing over within the same task, balances video jobs by lowest 24h video count, and adds cooldown badges & manual clear controls in the admin UI.",
+    "Admin UI fixes (#87/#88): isolates login badge state from public update checks, validates pasted API keys via /admin/status before overwriting, supports Enter-to-save and custom key formats, and suppresses false upgrade banners on same-version commit drift in managed container deployments.",
+    "Update the service only; browser extension 1.0.3 and userscript 1.1.2 are unchanged."
   ]
 }
